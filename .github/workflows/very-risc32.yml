@@ -1,0 +1,27 @@
+name: VERY-RISC-32
+
+on:
+  push:
+    paths:
+      - 'mini-cpu/VERY32/**'
+      - 'mini-cpu/PROG/COMPILER/Tiny_Compilo.cpp'
+      - '.github/workflows/very-risc32.yml'
+  pull_request:
+    paths:
+      - 'mini-cpu/VERY32/**'
+      - 'mini-cpu/PROG/COMPILER/Tiny_Compilo.cpp'
+      - '.github/workflows/very-risc32.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GHDL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghdl g++ make python3
+      - name: Test compiler and generated code
+        run: make -C mini-cpu/VERY32 test-compiler
+      - name: Simulate UART boot and CPU operations
+        run: make -C mini-cpu/VERY32 test-rtl
